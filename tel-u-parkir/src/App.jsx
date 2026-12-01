@@ -1,4 +1,4 @@
-import { BrowserRouter, Link, Navigate, Route, Routes, useParams } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom';
 import AdminLayout from './layouts/AdminLayout';
 import SatpamLayout from './layouts/SatpamLayout';
 import AdminDashboard from './pages/AdminDashboard';
@@ -16,37 +16,11 @@ import ProfilSatpam from './pages/ProfilSatpam';
 import RiwayatLaporanSatpam from './pages/RiwayatLaporanSatpam';
 import TolakLaporanSatpam from './pages/TolakLaporanSatpam';
 import VerifikasiLaporan from './pages/VerifikasiLaporan';
+import LoginPage from './pages/LoginPage';
+import LupaKataSandiSatpam from './pages/LupaKataSandiSatpam';
+import BuatKataSandiSatpam from './pages/BuatKataSandiSatpam';
+import KataSandiBerhasilSatpam from './pages/KataSandiBerhasilSatpam';
 import SatpamProfileProvider from './SatpamProfileProvider';
-
-function SatpamLoginPage() {
-  return (
-    <main className="flex min-h-screen items-center justify-center bg-[#FAF8F7] p-5 text-[#242424]">
-      <section className="w-full max-w-md rounded-2xl border border-[#EDE4E2] bg-white p-7 text-center shadow-sm">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-[#FCE8E8] text-lg font-extrabold text-[#BE1E2D]">
-          P.
-        </div>
-        <h1 className="mt-4 text-xl font-extrabold">Anda telah keluar</h1>
-        <p className="mt-2 text-sm text-[#8A7774]">
-          Sesi keluar ini disimulasikan karena autentikasi belum terhubung.
-        </p>
-        <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-center">
-          <Link
-            to="/admin/dashboard"
-            className="inline-flex min-h-10 items-center justify-center rounded-lg bg-[#BE1E2D] px-4 text-sm font-bold text-white hover:bg-[#A51020]"
-          >
-            Kembali ke Portal Admin
-          </Link>
-          <Link
-            to="/satpam/dashboard"
-            className="inline-flex min-h-10 items-center justify-center rounded-lg border border-[#EDE4E2] bg-white px-4 text-sm font-bold text-[#554a48] hover:bg-[#FAF8F7]"
-          >
-            Kembali ke Portal Satpam
-          </Link>
-        </div>
-      </section>
-    </main>
-  );
-}
 
 function ComingSoonPage() {
   const { section } = useParams();
@@ -73,7 +47,7 @@ function App() {
     <BrowserRouter>
       <SatpamProfileProvider>
         <Routes>
-          <Route path="/" element={<Navigate to="/satpam/dashboard" replace />} />
+          <Route path="/" element={<Navigate to="/satpam/login" replace />} />
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<Navigate to="dashboard" replace />} />
             <Route path="dashboard" element={<AdminDashboard />} />
@@ -85,7 +59,10 @@ function App() {
             <Route path="pengaturan" element={<AdminProfilPengaturan />} />
             <Route path="*" element={<AdminModulePage title="Halaman tidak ditemukan" />} />
           </Route>
-          <Route path="/satpam/login" element={<SatpamLoginPage />} />
+          <Route path="/satpam/login" element={<LoginPage />} />
+          <Route path="/satpam/lupa-kata-sandi" element={<LupaKataSandiSatpam />} />
+          <Route path="/satpam/buat-kata-sandi" element={<BuatKataSandiSatpam />} />
+          <Route path="/satpam/kata-sandi-berhasil" element={<KataSandiBerhasilSatpam />} />
           <Route path="/satpam" element={<SatpamLayout />}>
             <Route index element={<Navigate to="dashboard" replace />} />
             <Route path="dashboard" element={<DashboardSatpam />} />
@@ -99,7 +76,7 @@ function App() {
             <Route path=":section" element={<ComingSoonPage />} />
             <Route path=":section/:itemId" element={<ComingSoonPage />} />
           </Route>
-          <Route path="*" element={<Navigate to="/satpam/dashboard" replace />} />
+          <Route path="*" element={<Navigate to="/satpam/login" replace />} />
         </Routes>
       </SatpamProfileProvider>
     </BrowserRouter>
