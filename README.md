@@ -4,7 +4,7 @@ Repositori ini adalah pusat **Backend & Database** untuk sistem manajemen parkir
 
 ---
 
-## 🛠 Tech Stack
+##  Tech Stack
 - **Database**: PostgreSQL 15+ (via Supabase)
 - **Keamanan**: Row Level Security (RLS), Role-Based Access Control (RBAC), Trigger Proteksi Kolom Sensitif
 - **Logika Bisnis**: PL/pgSQL Atomic RPCs
@@ -12,7 +12,7 @@ Repositori ini adalah pusat **Backend & Database** untuk sistem manajemen parkir
 
 ---
 
-## 📂 Struktur Direktori Backend
+##  Struktur Direktori Backend
 ```text
 supabase/
 ├── config.toml                 # Konfigurasi project Supabase local
@@ -28,7 +28,7 @@ plan.md                         # Dokumen perencanaan eksekusi backend untuk tim
 
 ---
 
-## 🚀 Quick Start & Setup Database
+##  Quick Start & Setup Database
 
 1. **Buat Project Supabase**:
    Buka [Supabase Dashboard](https://supabase.com/dashboard) dan buat project baru.
@@ -49,10 +49,10 @@ plan.md                         # Dokumen perencanaan eksekusi backend untuk tim
 
 ---
 
-## 🔐 Manajemen Akun Satpam & Admin
+##  Manajemen Akun Satpam & Admin
 Pendaftaran publik melalui Auth otomatis memberikan role `mahasiswa`. Untuk membuat akun **Satpam** atau **Admin**, ikuti panduan di [`docs/supabase-setup.md`](docs/supabase-setup.md) atau jalankan query pemutakhiran role di SQL Editor.
 
 ---
 
-## 📋 Perencanaan & Koordinasi Tim
+##  Perencanaan & Koordinasi Tim
 Untuk panduan detail mengenai roadmap, task breakdown, dan spesifikasi RPC, silakan merujuk ke dokumen [`plan.md`](plan.md).
