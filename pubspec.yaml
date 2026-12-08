@@ -17,3 +17,6 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/login/buka_app_1.png
+    - assets/login/buka_app_2.png

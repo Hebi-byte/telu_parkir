@@ -1,11 +1,59 @@
 import 'package:flutter/material.dart';
 
-import 'components/bottom_nav.dart';
-import 'section/Mahasiswa/dashboard_mahasiswa_section.dart';
-import 'section/Mahasiswa/leaderboard_section.dart';
-import 'section/Mahasiswa/lost_key_section.dart';
-import 'section/Mahasiswa/profile_section.dart';
-import 'section/Mahasiswa/report_section.dart';
+import 'section/Login.dart';
+
+class AppOpening extends StatefulWidget {
+  const AppOpening({super.key});
+
+  @override
+  State<AppOpening> createState() => _AppOpeningState();
+}
+
+class _AppOpeningState extends State<AppOpening> {
+  int _screen = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _advance();
+  }
+
+  Future<void> _advance() async {
+    await Future<void>.delayed(const Duration(milliseconds: 1600));
+    if (!mounted) return;
+    setState(() => _screen = 1);
+    await Future<void>.delayed(const Duration(milliseconds: 1800));
+    if (!mounted) return;
+    Navigator.of(context).pushReplacement(
+      PageRouteBuilder<void>(
+        transitionDuration: const Duration(milliseconds: 450),
+        pageBuilder: (_, animation, _) => FadeTransition(
+          opacity: animation,
+          child: const LoginScreen(),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        backgroundColor: Colors.white,
+        body: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 550),
+          child: Image.asset(
+            _screen == 0
+                ? 'assets/login/buka_app_1.png'
+                : 'assets/login/buka_app_2.png',
+            key: ValueKey(_screen),
+            width: double.infinity,
+            height: double.infinity,
+            fit: BoxFit.fill,
+          ),
+        ),
+      );
+}
+
+//
 
 void main() {
   runApp(const TelUParkirApp());
@@ -30,51 +78,7 @@ class TelUParkirApp extends StatelessWidget {
         ),
         fontFamily: 'Roboto',
       ),
-      home: const MainNavigation(),
-    );
-  }
-}
-
-class MainNavigation extends StatefulWidget {
-  const MainNavigation({super.key});
-
-  @override
-  State<MainNavigation> createState() => _MainNavigationState();
-}
-
-class _MainNavigationState extends State<MainNavigation> {
-  int selectedIndex = 0;
-
-  final List<String> titles = const [
-    'Dashboard',
-    'Leaderboard',
-    'Report',
-    'Kehilangan',
-    'Profile',
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: IndexedStack(
-          index: selectedIndex,
-          children: [
-            DashboardSection(
-              onNavigate: (index) => setState(() => selectedIndex = index),
-            ),
-            const LeaderboardSection(),
-            const ReportSection(),
-            const LostKeySection(),
-            const ProfileSection(),
-          ],
-        ),
-      ),
-      bottomNavigationBar: AppBottomNav(
-        selectedIndex: selectedIndex,
-        onTap: (index) => setState(() => selectedIndex = index),
-      ),
+      home: const AppOpening(),
     );
   }
 }
