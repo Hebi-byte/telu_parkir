@@ -349,7 +349,7 @@ class _LostKeySectionState extends State<LostKeySection> {
         ]),
       ),
     );
-  }
+  } 
 }
 
 class _CreateLostReportSheet extends StatefulWidget {

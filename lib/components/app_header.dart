@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 class AppHeader extends StatelessWidget {
   const AppHeader({super.key});
@@ -11,30 +12,12 @@ class AppHeader extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(20, 10, 20, 16),
       child: Row(
         children: [
-          Container(
-            width: 34,
-            height: 34,
-            decoration: BoxDecoration(
-              color: maroon,
-              borderRadius: BorderRadius.circular(9),
-            ),
-            alignment: Alignment.center,
-            child: const Text('P.',
-                style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w800)),
+          SvgPicture.asset(
+            'assets/login/full_Logo.svg',
+            width: 145,
+            semanticsLabel: 'Logo Tel-U Parkir',
           ),
-          const SizedBox(width: 9),
-          const Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Tel-U Parkir',
-                    style: TextStyle(color: maroon, fontSize: 18, fontWeight: FontWeight.w800, height: 1)),
-                SizedBox(height: 3),
-                Text('Telkom University',
-                    style: TextStyle(color: Color(0xFF684D4D), fontSize: 11, height: 1)),
-              ],
-            ),
-          ),
+          const Spacer(),
           IconButton(
             onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text('Belum ada notifikasi baru.')),

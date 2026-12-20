@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import 'section/Login.dart';
 
@@ -38,16 +39,16 @@ class _AppOpeningState extends State<AppOpening> {
   @override
   Widget build(BuildContext context) => Scaffold(
         backgroundColor: Colors.white,
-        body: AnimatedSwitcher(
-          duration: const Duration(milliseconds: 550),
-          child: Image.asset(
-            _screen == 0
-                ? 'assets/login/buka_app_1.png'
-                : 'assets/login/buka_app_2.png',
-            key: ValueKey(_screen),
-            width: double.infinity,
-            height: double.infinity,
-            fit: BoxFit.fill,
+        body: Center(
+          child: AnimatedScale(
+            scale: _screen == 0 ? 0.86 : 1.0,
+            duration: const Duration(milliseconds: 550),
+            curve: Curves.easeOutBack,
+            child: SvgPicture.asset(
+              'assets/login/full_Logo.svg',
+              width: 260,
+              semanticsLabel: 'Tel-U Parkir',
+            ),
           ),
         ),
       );
