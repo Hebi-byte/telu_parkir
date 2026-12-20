@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useMemo, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   Check,
@@ -32,9 +32,7 @@ const REJECTION_REASONS = [
   'Lainnya',
 ];
 
-export default function AdminDetailVerifikasi() {
-  const { reportId } = useParams();
-  const navigate = useNavigate();
+function AdminDetailVerifikasiContent({ reportId }) {
   const currentReportId = reportId || defaultReportId;
 
   const [reports, setReports] = useState(() => loadReports());
@@ -76,17 +74,6 @@ export default function AdminDetailVerifikasi() {
 
   // Toast feedback state
   const [toastMessage, setToastMessage] = useState('');
-
-  // Update selected violation when report changes
-  useEffect(() => {
-    if (report) {
-      setSelectedViolation(report.violation || 'Menghalangi akses jalan');
-      setSelectedPoints(report.pointsApplied || report.potentialPoints || 4);
-      if (report.officerNote) {
-        setOfficerNoteInput(report.officerNote);
-      }
-    }
-  }, [report]);
 
   const showToast = (msg) => {
     setToastMessage(msg);
@@ -721,4 +708,9 @@ export default function AdminDetailVerifikasi() {
       )}
     </div>
   );
+}
+
+export default function AdminDetailVerifikasi() {
+  const { reportId } = useParams();
+  return <AdminDetailVerifikasiContent key={reportId} reportId={reportId} />;
 }

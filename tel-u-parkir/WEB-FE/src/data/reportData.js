@@ -1,5 +1,4 @@
 const today = '2025-03-20';
-const yesterday = '2025-03-19';
 
 function createReport(id, details) {
   const submittedOn = details.submittedOn || today;

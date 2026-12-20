@@ -8,16 +8,12 @@ import {
   Clock,
   Copy,
   FileText,
-  Key,
-  Layers,
   Lock,
   LogOut,
   MapPin,
   Plus,
-  Shield,
   ShieldCheck,
   Sliders,
-  TriangleAlert,
   X,
 } from 'lucide-react';
 
