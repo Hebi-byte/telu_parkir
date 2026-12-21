@@ -15,6 +15,50 @@ class _ProfileSectionState extends State<ProfileSection> {
   static const inkColor = Color(0xFF292323);
   static const mutedColor = Color(0xFF765F5C);
   bool notificationsEnabled = true;
+  String vehicleName = 'Honda Vario 160 CBS';
+  String vehicleColor = 'Matte Black';
+  String vehiclePlate = '4521 TLU';
+  String vehicleType = 'RODA DUA';
+
+  void _openAddVehicleForm() => _showVehicleForm();
+
+  void _openEditVehicleForm() => _showVehicleForm(
+    initialName: vehicleName,
+    initialColor: vehicleColor,
+    initialPlate: vehiclePlate,
+    initialType: vehicleType,
+  );
+
+  void _showVehicleForm({
+    String? initialName,
+    String? initialColor,
+    String? initialPlate,
+    String? initialType,
+  }) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+      ),
+      builder: (context) => _AddVehicleSheet(
+        isEdit: initialName != null,
+        initialName: initialName,
+        initialColor: initialColor,
+        initialPlate: initialPlate,
+        initialType: initialType,
+        onSaved: (name, color, plate, type) {
+          setState(() {
+            vehicleName = name;
+            vehicleColor = color;
+            vehiclePlate = plate;
+            vehicleType = type;
+          });
+        },
+      ),
+    );
+  }
 
   void _message(String message) {
     ScaffoldMessenger.of(context)
@@ -55,8 +99,7 @@ class _ProfileSectionState extends State<ProfileSection> {
                 SectionHeading(
                   title: 'Kendaraan Saya (1 Terdaftar)',
                   trailing: '+ Tambah',
-                  onTrailingTap: () =>
-                      _message('Form tambah kendaraan dibuka.'),
+                  onTrailingTap: _openAddVehicleForm,
                 ),
                 const SizedBox(height: 10),
                 _vehicleCard(),
@@ -332,12 +375,12 @@ class _ProfileSectionState extends State<ProfileSection> {
             children: [
               const Icon(Icons.two_wheeler_rounded, color: red, size: 25),
               const SizedBox(width: 10),
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Honda Vario 160 CBS',
+                      vehicleName,
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w800,
@@ -348,7 +391,7 @@ class _ProfileSectionState extends State<ProfileSection> {
                     Row(
                       children: [
                         Text(
-                          'Warna: Matte Black',
+                          'Warna: $vehicleColor',
                           style: TextStyle(fontSize: 10, color: mutedColor),
                         ),
                         SizedBox(width: 8),
@@ -380,9 +423,9 @@ class _ProfileSectionState extends State<ProfileSection> {
                   style: TextStyle(color: red, fontWeight: FontWeight.w800),
                 ),
                 const SizedBox(width: 8),
-                const Text(
-                  '4521 TLU',
-                  style: TextStyle(
+                Text(
+                  vehiclePlate,
+                  style: const TextStyle(
                     fontSize: 16,
                     letterSpacing: 1,
                     fontWeight: FontWeight.w900,
@@ -390,9 +433,9 @@ class _ProfileSectionState extends State<ProfileSection> {
                   ),
                 ),
                 const Spacer(),
-                const SmallPill(
-                  'RODA DUA',
-                  background: Color(0xFFE7E0DE),
+                SmallPill(
+                  vehicleType,
+                  background: const Color(0xFFE7E0DE),
                   foreground: mutedColor,
                 ),
               ],
@@ -402,7 +445,7 @@ class _ProfileSectionState extends State<ProfileSection> {
           SizedBox(
             width: double.infinity,
             child: TextButton.icon(
-              onPressed: () => _message('Mode edit kendaraan dibuka.'),
+              onPressed: _openEditVehicleForm,
               icon: const Icon(Icons.edit_outlined, size: 15),
               label: const Text(
                 'Edit',
@@ -624,6 +667,239 @@ class _ProfileSectionState extends State<ProfileSection> {
                   size: 19,
                 ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _AddVehicleSheet extends StatefulWidget {
+  final bool isEdit;
+  final String? initialName;
+  final String? initialColor;
+  final String? initialPlate;
+  final String? initialType;
+  final void Function(String name, String color, String plate, String type)
+  onSaved;
+
+  const _AddVehicleSheet({
+    required this.onSaved,
+    this.isEdit = false,
+    this.initialName,
+    this.initialColor,
+    this.initialPlate,
+    this.initialType,
+  });
+
+  @override
+  State<_AddVehicleSheet> createState() => _AddVehicleSheetState();
+}
+
+class _AddVehicleSheetState extends State<_AddVehicleSheet> {
+  final _formKey = GlobalKey<FormState>();
+  final _name = TextEditingController();
+  final _color = TextEditingController();
+  final _plate = TextEditingController();
+  String _type = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _name.text = widget.initialName ?? '';
+    _color.text = widget.initialColor ?? '';
+    _plate.text = widget.initialPlate ?? '';
+    _type = widget.initialType ?? '';
+  }
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _color.dispose();
+    _plate.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: Colors.white,
+    child: Padding(
+      padding: EdgeInsets.fromLTRB(
+        20,
+        22,
+        20,
+        MediaQuery.of(context).viewInsets.bottom + 24,
+      ),
+      child: Form(
+        key: _formKey,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                widget.isEdit ? 'Edit Kendaraan' : 'Buat Kendaraan',
+                style: const TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w900,
+                ),
+              ),
+              const SizedBox(height: 5),
+              const Text(
+                'Isi data kendaraan yang akan didaftarkan.',
+                style: TextStyle(fontSize: 12, color: Color(0xFF765F5C)),
+              ),
+              const SizedBox(height: 18),
+              _field(
+                _name,
+                'Nama / model kendaraan',
+                'Contoh: Honda Vario 160',
+              ),
+              const SizedBox(height: 12),
+              _field(_color, 'Warna kendaraan', 'Contoh: Matte Black'),
+              const SizedBox(height: 12),
+              _field(
+                _plate,
+                'Plat nomor',
+                'Contoh: D 4521 TLU',
+                capitalization: TextCapitalization.characters,
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                'Jenis kendaraan',
+                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 7),
+              Row(
+                children: [
+                  Expanded(
+                    child: _typeButton('RODA DUA', Icons.two_wheeler_rounded),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: _typeButton(
+                      'RODA EMPAT',
+                      Icons.directions_car_rounded,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 20),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: _save,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFFB7192B),
+                    foregroundColor: Colors.white,
+                    padding: const EdgeInsets.symmetric(vertical: 13),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(11),
+                    ),
+                  ),
+                  child: Text(
+                    widget.isEdit ? 'Simpan Perubahan' : 'Simpan Kendaraan',
+                    style: const TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
+
+  Widget _field(
+    TextEditingController controller,
+    String label,
+    String hint, {
+    TextCapitalization capitalization = TextCapitalization.words,
+  }) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        label,
+        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+      ),
+      const SizedBox(height: 7),
+      TextFormField(
+        controller: controller,
+        textCapitalization: capitalization,
+        decoration: InputDecoration(
+          hintText: hint,
+          hintStyle: const TextStyle(fontSize: 12, color: Color(0xFF9A8580)),
+          filled: true,
+          fillColor: const Color(0xFFF5F1F0),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(10),
+            borderSide: BorderSide.none,
+          ),
+        ),
+        validator: (value) =>
+            value == null || value.trim().isEmpty ? '$label wajib diisi' : null,
+      ),
+    ],
+  );
+
+  Widget _typeButton(String type, IconData icon) {
+    final active = _type == type;
+    return GestureDetector(
+      onTap: () => setState(() => _type = type),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        padding: const EdgeInsets.symmetric(vertical: 12),
+        decoration: BoxDecoration(
+          color: active ? const Color(0xFFFFE8E8) : const Color(0xFFF5F1F0),
+          border: Border.all(
+            color: active ? const Color(0xFFB7192B) : Colors.transparent,
+          ),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Column(
+          children: [
+            Icon(
+              icon,
+              color: active ? const Color(0xFFB7192B) : const Color(0xFF765F5C),
+              size: 23,
+            ),
+            const SizedBox(height: 5),
+            Text(
+              type,
+              style: TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w800,
+                color: active
+                    ? const Color(0xFFB7192B)
+                    : const Color(0xFF765F5C),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _save() {
+    if (!_formKey.currentState!.validate()) return;
+    if (_type.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Pilih jenis kendaraan terlebih dahulu.')),
+      );
+      return;
+    }
+    widget.onSaved(
+      _name.text.trim(),
+      _color.text.trim(),
+      _plate.text.trim().toUpperCase(),
+      _type,
+    );
+    Navigator.of(context).pop();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          widget.isEdit
+              ? 'Perubahan kendaraan disimpan secara lokal.'
+              : 'Kendaraan berhasil ditambahkan secara lokal.',
         ),
       ),
     );
