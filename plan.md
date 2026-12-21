@@ -4,6 +4,8 @@ Dokumen ini adalah panduan teknis operasional dan arsitektur backend untuk proye
 
 > Rencana implementasi API NestJS (modul, endpoint, migrasi database baru, checklist pengerjaan) ada di [`nestjs-plan.md`](nestjs-plan.md).
 
+> Job desk pembagian kerja antara Danu dan Cikal ada di [`JOBSCHED.md`](JOBSCHED.md).
+
 > Persyaratan fungsional rinci untuk 10 area lingkup ada di [`backend-requirements.md`](backend-requirements.md).
 
 ---
