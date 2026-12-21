@@ -1,8 +1,27 @@
-# Tel-U Parkir - Front End Web
+# Tel-U Parkir
 
-Tel-U Parkir adalah aplikasi web responsif untuk pengelolaan layanan parkir kampus Telkom University Purwokerto. Front end ini menyediakan portal login, alur pemulihan kata sandi, serta modul operasional untuk peran **Admin** dan **Satpam**.
+Tel-U Parkir adalah prototipe aplikasi web untuk membantu operasional parkir Telkom University Purwokerto. Aplikasi menyediakan portal terpisah untuk Admin dan Satpam untuk mengelola laporan pelanggaran, verifikasi, serta kehilangan dan penemuan kunci.
 
-> Status saat ini: implementasi UI/front end dengan data mock dan state lokal. Autentikasi, penyimpanan database, serta pemanggilan API backend belum diaktifkan.
+> **Status:** Frontend menggunakan data contoh dan penyimpanan lokal. Login belum terhubung ke autentikasi server dan aplikasi belum menggunakan backend untuk menyimpan data.
+
+## Daftar Isi
+
+- [Anggota Tim](#anggota-tim)
+- [Teknologi](#teknologi)
+- [Fitur Utama](#fitur-utama)
+- [Menjalankan Aplikasi](#menjalankan-aplikasi)
+- [Dokumentasi Tampilan](#dokumentasi-tampilan-screenshot)
+- [Catatan Prototipe](#catatan-prototipe)
+- [Panduan Integrasi FE-BE](#panduan-integrasi-fe-be)
+
+## Anggota Tim
+
+| Nama | NIM |
+| --- | --- |
+| Riyan Hidayat Taufik | 103122400050 |
+| Haryanto Wifakul Azmi | 103122400037 |
+| Danu Warisman | 103122400041 |
+| Cikal Chrestella Cora | 103122400051 |
 
 ## Teknologi
 
@@ -11,195 +30,147 @@ Tel-U Parkir adalah aplikasi web responsif untuk pengelolaan layanan parkir kamp
 - React Router DOM 7
 - Tailwind CSS 4
 - Lucide React
+- React Context API untuk state profil Satpam
+- `localStorage` untuk data laporan dan pengelolaan kunci pada prototipe
 - ESLint
 
-## Fitur
+## Fitur Utama
 
-### Portal autentikasi
-
-- Login pilihan peran Admin atau Satpam
-- Tampilkan/sembunyikan kata sandi
-- Pemulihan kata sandi Satpam
-- Pembuatan dan konfirmasi kata sandi baru
-- Validasi minimal 8 karakter dengan kombinasi huruf dan angka
-- Halaman konfirmasi kata sandi berhasil diperbarui
-
-### Portal Admin
-
-- Dashboard admin
-- Manajemen pelanggaran
-- Antrean verifikasi laporan
-- Detail dan penolakan laporan
-- Pengelolaan kehilangan dan penemuan kunci
-- Profil dan pengaturan admin
-
-### Portal Satpam
-
-- Dashboard satpam
-- Antrean dan verifikasi laporan
-- Penolakan laporan
-- Kehilangan dan penemuan kunci
-- Pembuatan laporan kunci
-- Profil satpam
-- Riwayat laporan
+- Portal login dengan pilihan peran Admin atau Satpam.
+- Alur lupa kata sandi dan pembuatan kata sandi baru untuk Satpam (simulasi frontend).
+- Dashboard dan navigasi terpisah untuk Admin dan Satpam.
+- Pencarian, filter, antrean, dan verifikasi laporan pelanggaran.
+- Pengelolaan data pelanggaran dan poin mahasiswa.
+- Pencatatan kehilangan dan penemuan kunci, termasuk verifikasi pengambilan.
+- Profil Satpam, riwayat laporan, dan pengaturan Admin.
+- Tampilan responsif untuk berbagai ukuran layar.
 
 ## Persyaratan
 
 - Node.js 20.19+ atau 22.12+
 - npm
 
-Versi Node.js yang lebih lama mungkin tidak kompatibel dengan Vite 8.
-
-## Instalasi
-
-Masuk ke direktori proyek frontend:
-
-```bash
-cd tel-u-parkir
-npm install
-```
-
-Untuk instalasi reproduktif berdasarkan `package-lock.json`:
-
-```bash
-npm ci
-```
-
 ## Menjalankan Aplikasi
 
+Dari direktori root repository, jalankan:
+
 ```bash
+cd WEB-FE
+npm ci
 npm run dev
 ```
 
-Secara default, Vite membuka aplikasi di alamat yang ditampilkan pada terminal, biasanya:
+Buka alamat yang ditampilkan Vite di terminal (biasanya `http://localhost:5173`). Halaman awal aplikasi tersedia di `/satpam/login`; rute `/` juga mengarah ke halaman tersebut.
 
-- `http://localhost:5173`
+Perintah lain yang tersedia:
 
-### Rute awal
-
-Buka URL berikut untuk masuk melalui portal login:
-
-- `http://localhost:5173/satpam/login`
-
-Rute `/` akan otomatis diarahkan ke halaman login Satpam.
-
-## Skrip npm
-
-| Perintah | Fungsi |
+| Perintah | Kegunaan |
 | --- | --- |
-| `npm run dev` | Menjalankan server pengembangan Vite |
-| `npm run build` | Membuat bundle produksi ke direktori `dist` |
-| `npm run preview` | Menjalankan hasil build produksi secara lokal |
-| `npm run lint` | Menjalankan pemeriksaan ESLint |
+| `npm run lint` | Menjalankan ESLint |
+| `npm run build` | Membuat build produksi di `dist/` |
+| `npm run preview` | Menjalankan preview build produksi |
 
-## Rute Utama
+## Dokumentasi Tampilan (Screenshot)
 
-| Rute | Halaman |
-| --- | --- |
-| `/satpam/login` | Login Admin/Satpam |
-| `/satpam/lupa-kata-sandi` | Pemulihan kata sandi |
-| `/satpam/buat-kata-sandi` | Pembuatan kata sandi baru |
-| `/satpam/kata-sandi-berhasil` | Konfirmasi kata sandi berhasil |
-| `/satpam/dashboard` | Dashboard Satpam |
-| `/satpam/verifikasi` | Antrean laporan Satpam |
-| `/satpam/verifikasi/:reportId` | Detail/verifikasi laporan |
-| `/satpam/kehilangan` | Kehilangan kunci |
-| `/satpam/kehilangan/buat-laporan` | Buat laporan kunci |
-| `/satpam/profil` | Profil Satpam |
-| `/satpam/riwayat` | Riwayat laporan |
-| `/admin/dashboard` | Dashboard Admin |
-| `/admin/pelanggaran` | Manajemen pelanggaran |
-| `/admin/verifikasi` | Antrean verifikasi Admin |
-| `/admin/verifikasi/:reportId` | Detail laporan Admin |
-| `/admin/kehilangan` | Pengelolaan kehilangan kunci |
-| `/admin/pengaturan` | Profil dan pengaturan Admin |
+Screenshot berikut diambil dari tampilan desktop. Buka tiap bagian untuk melihat screenshot.
 
-Rute yang tidak dikenali akan diarahkan ke `/satpam/login`.
+<details>
+<summary>Login Satpam</summary>
 
-## Struktur Direktori
+<p><img src="docs/screenshots/login-satpam.png" alt="Halaman login Satpam" width="800"></p>
 
-```text
-tel-u-parkir/
-├── public/                 # Aset publik
-├── src/
-│   ├── assets/             # Gambar dan aset React
-│   ├── components/         # Komponen bersama dan komponen UI
-│   ├── data/               # Data mock untuk dashboard dan laporan
-│   ├── layouts/            # Layout Admin dan Satpam
-│   ├── pages/              # Halaman berdasarkan rute aplikasi
-│   ├── App.jsx             # Konfigurasi router
-│   ├── main.jsx            # Entry point React
-│   ├── index.css           # Style global dan tema Tailwind
-│   └── SatpamProfile*.jsx  # State profil Satpam
-├── index.html
-├── package.json
-├── vite.config.js
-└── README.md
-```
+</details>
 
-## Styling
+<details>
+<summary>Dashboard Admin</summary>
 
-- Tailwind CSS 4 diintegrasikan melalui plugin Vite.
-- Style global berada di `src/index.css`.
-- Komponen menggunakan utility class Tailwind secara langsung di JSX.
-- Warna utama, latar, border, dan font disimpan sebagai custom property CSS di `src/index.css`.
-- Ikon menggunakan paket `lucide-react`.
+<p><img src="docs/screenshots/dashboard-admin.png" alt="Dashboard Admin" width="800"></p>
 
-Warna utama yang digunakan pada UI:
+</details>
 
-```css
---color-primary-red: #BE1E2D;
---color-dark-red: #A51020;
---color-page-bg: #FAF8F7;
---color-text-main: #242424;
---color-text-muted: #8A7774;
-```
+<details>
+<summary>Dashboard Satpam</summary>
 
-## Data dan Integrasi
+<p><img src="docs/screenshots/dashboard-satpam.png" alt="Dashboard Satpam" width="800"></p>
 
-Saat ini sebagian besar data bersumber dari:
+</details>
 
-- `src/data/keyManagementData.js`
-- `src/data/reportData.js`
-- `src/data/reportHistoryData.js`
-- `src/data/violationManagementData.js`
+## Catatan Prototipe
 
-Data profil Satpam dikelola oleh `SatpamProfileProvider` melalui React Context. Data tersebut hanya bertahan selama sesi aplikasi dan akan kembali ke nilai awal ketika halaman di-refresh.
+Data laporan dan pengelolaan kunci menggunakan data contoh serta `localStorage`. Sebagian state profil dikelola di frontend. Autentikasi, penyimpanan database, API backend, dan pengiriman laporan ke server belum diaktifkan; aplikasi ini belum ditujukan untuk penggunaan produksi.
 
-Untuk integrasi backend selanjutnya, pertimbangkan:
+## Panduan Integrasi FE-BE
 
-- Menambahkan client HTTP, misalnya Fetch API atau Axios
-- Menyimpan konfigurasi API pada environment variable Vite
-- Menambahkan autentikasi dan penyimpanan token
-- Mengganti data mock pada `src/data` dan state lokal dengan respons API
-- Menambahkan route guard untuk membatasi akses berdasarkan peran
+Bagian ini merangkum bagian frontend yang akan memakai backend. **Endpoint di bawah adalah contoh usulan, bukan API yang sudah tersedia.** Sepakati nama endpoint dan format datanya bersama sebelum integrasi.
 
-Contoh naming environment variable Vite:
+### Peta modul frontend
 
-```env
-VITE_API_BASE_URL=https://api.example.com
-```
+**Autentikasi dan akun**
 
-Environment variable hanya dapat diakses pada client melalui prefix `VITE_` dan tidak boleh digunakan untuk menyimpan secret rahasia.
+- Rute: `/satpam/login`, `/satpam/lupa-kata-sandi`, `/satpam/buat-kata-sandi`
+- Halaman: [`LoginPage.jsx`](src/pages/LoginPage.jsx), [`LupaKataSandiSatpam.jsx`](src/pages/LupaKataSandiSatpam.jsx), [`BuatKataSandiSatpam.jsx`](src/pages/BuatKataSandiSatpam.jsx)
+- Kebutuhan BE: login, role Admin/Satpam, sesi/token, dan reset password.
 
-## Build Produksi
+**Laporan dan verifikasi**
 
-```bash
-npm run lint
-npm run build
-npm run preview
-```
+- Rute: `/admin/dashboard`, `/admin/verifikasi`, `/satpam/dashboard`, `/satpam/verifikasi`
+- Halaman: [`AdminDashboard.jsx`](src/pages/AdminDashboard.jsx), [`AdminAntreanVerifikasi.jsx`](src/pages/AdminAntreanVerifikasi.jsx), [`DashboardSatpam.jsx`](src/pages/DashboardSatpam.jsx), [`AntreanLaporanSatpam.jsx`](src/pages/AntreanLaporanSatpam.jsx), [`AdminDetailVerifikasi.jsx`](src/pages/AdminDetailVerifikasi.jsx), [`VerifikasiLaporan.jsx`](src/pages/VerifikasiLaporan.jsx), dan [`TolakLaporanSatpam.jsx`](src/pages/TolakLaporanSatpam.jsx)
+- Kebutuhan BE: daftar dan detail laporan, filter/pencarian, keputusan verifikasi, penolakan, serta perubahan poin.
 
-Build produksi akan dibuat pada direktori `dist/`. Pastikan server hosting mendukung fallback ke `index.html` untuk React Router saat memproses rute langsung.
+**Pelanggaran mahasiswa**
 
-## Konvensi Pengembangan
+- Rute: `/admin/pelanggaran`
+- Halaman: [`AdminPelanggaran.jsx`](src/pages/AdminPelanggaran.jsx)
+- Kebutuhan BE: data mahasiswa, riwayat/poin pelanggaran, dan status tindak lanjut.
 
-- Gunakan komponen React berbasis function dan hooks
-- Letakkan halaman pada `src/pages`
-- Letakkan komponen reusable pada `src/components`
-- Letakkan layout bersama pada `src/layouts`
-- Tambahkan rute baru melalui `src/App.jsx`
-- Gunakan Tailwind untuk layout dan utility styling
-- Gunakan state lokal untuk prototipe dan Context untuk state lintas komponen
-- Hindari menambahkan secret atau kredensial ke source code
-- Jalankan lint dan build sebelum membuat pull request
+**Kehilangan dan penemuan kunci**
+
+- Rute: `/satpam/kehilangan`, `/satpam/kehilangan/buat-laporan`, `/admin/kehilangan`
+- Halaman: [`KehilanganSatpam.jsx`](src/pages/KehilanganSatpam.jsx), [`BuatLaporanKunciSatpam.jsx`](src/pages/BuatLaporanKunciSatpam.jsx), [`AdminKehilangan.jsx`](src/pages/AdminKehilangan.jsx)
+- Kebutuhan BE: pembuatan laporan, foto, pencocokan pemilik, verifikasi identitas, dan serah terima.
+
+**Profil**
+
+- Rute: `/satpam/profil`, `/admin/pengaturan`
+- Halaman: [`ProfilSatpam.jsx`](src/pages/ProfilSatpam.jsx), [`AdminProfilPengaturan.jsx`](src/pages/AdminProfilPengaturan.jsx)
+- Kebutuhan BE: membaca dan memperbarui profil, pos, shift, serta preferensi.
+
+Routing diatur di [`App.jsx`](src/App.jsx). Layout dan navigasi bersama berada di [`src/layouts/`](src/layouts/) dan [`src/components/`](src/components/).
+
+### Data dan status yang digunakan
+
+- Data laporan berada di [`reportData.js`](src/data/reportData.js). Field utamanya: `id`, `plate`, `violation`, `category`, `location`, `reportDate`, `reportTime`, `reportedBy`, `evidencePhoto`, `owner`, `nim`, `vehicle`, `status`, `potentialPoints`, dan `pointsApplied`.
+- Status laporan: `pending`, `valid`, dan `rejected`.
+- Data kunci berada di [`keyManagementData.js`](src/data/keyManagementData.js). Status kunci: `found`, `lost`, dan `returned`.
+- Data pelanggaran dan riwayat berada di [`violationManagementData.js`](src/data/violationManagementData.js) dan [`reportHistoryData.js`](src/data/reportHistoryData.js).
+- Profil dan preferensi Satpam dikelola oleh [`SatpamProfileProvider.jsx`](src/SatpamProfileProvider.jsx); saat ini state kembali ke nilai awal setelah halaman dimuat ulang.
+
+Untuk saat ini, data laporan dan kunci menggunakan `localStorage`:
+
+| Data | Key | Helper |
+| --- | --- | --- |
+| Laporan | `tel-u-parkir.reports` | `loadReports()`, `updateStoredReport()` |
+| Kunci | `tel-u-parkir.key-management` | `loadKeyItems()`, `saveKeyItems()` |
+
+### Contoh API untuk disepakati
+
+Endpoint berikut hanya contoh pemetaan kebutuhan frontend:
+
+- **Akun:** `POST /api/auth/login`, `GET /api/auth/me`, `POST /api/auth/password-reset`
+- **Laporan:** `GET /api/reports?status=&q=&date=&page=`, `GET /api/reports/{id}`, `POST /api/reports`
+- **Verifikasi:** `PATCH /api/reports/{id}/review`, `PATCH /api/reports/{id}/rejection`
+- **Pelanggaran:** `GET /api/students/{nim}/violations`, `PATCH /api/students/{nim}/follow-up`
+- **Kunci:** `GET /api/keys`, `POST /api/keys`, `PATCH /api/keys/{id}`, `POST /api/keys/{id}/handover`
+- **Profil:** `GET /api/officers/me`, `PATCH /api/officers/me`
+
+Pastikan response menyediakan status yang konsisten, pesan error yang jelas, dan metadata pagination untuk daftar yang menggunakannya. Untuk upload bukti, sepakati apakah API menerima `multipart/form-data` atau URL/file identifier dari layanan penyimpanan.
+
+### Checklist integrasi
+
+1. Sepakati skema field, tipe data, status, zona waktu, pagination, dan format error.
+2. Terapkan autentikasi serta otorisasi di backend; menyembunyikan menu di frontend bukan pembatasan akses.
+3. Ganti data contoh pada `src/data/` dengan API. Pertahankan format data UI atau lakukan pemetaan response di satu lapisan service.
+4. Simpan foto di layanan backend dan validasi ulang file di server.
+5. Setelah aksi verifikasi, penolakan, tindak lanjut, atau serah terima, perbarui data server dan muat ulang ringkasan/antrean/riwayat yang terkait.
+
+Client Supabase tersedia di [`supabaseClient.js`](src/lib/supabaseClient.js), tetapi halaman belum menggunakannya untuk autentikasi atau penyimpanan data aktif.
