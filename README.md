@@ -70,6 +70,15 @@ tsconfig.json / nest-cli.json
 
 ---
 
+##  Cakupan platform
+
+- Web Admin dan Web Satpam adalah portal admin/petugas.
+- Mobile hanya untuk mahasiswa. Tidak ada halaman admin atau satpam di mobile untuk saat ini.
+- Admin menyetujui poin/tindak lanjut dan mengelola pengaturan di web; Satpam memverifikasi laporan dan serah terima di web.
+- Alur approve/reject dan update poin wajib berjalan di backend; mobile hanya membaca hasil mahasiswa.
+
+---
+
 ##  Manajemen Akun Satpam & Admin
 Pendaftaran publik melalui Auth otomatis membuat akun `user` dengan `user_type = mahasiswa`. Untuk membuat akun **Satpam** atau **Admin**, ikuti panduan di [`docs/supabase-setup.md`](docs/supabase-setup.md) atau jalankan query pemutakhiran role dan `user_type` di SQL Editor. Public signup tidak boleh memberi `user_type` selain `mahasiswa`.
 
@@ -78,4 +87,4 @@ Pendaftaran publik melalui Auth otomatis membuat akun `user` dengan `user_type =
 ##  Perencanaan & Koordinasi Tim
 Untuk panduan detail mengenai roadmap, task breakdown, dan spesifikasi RPC, silakan merujuk ke dokumen [`plan.md`](plan.md).
 
-Rencana implementasi backend NestJS — daftar modul, endpoint, migrasi database yang harus dibuat, checklist keamanan, dan urutan pengerjaan — ada di [`nestjs-plan.md`](nestjs-plan.md).
+Rencana implementasi backend NestJS — daftar modul, endpoint, migrasi database yang harus dibuat, checklist keamanan, dan urutan pengerjaan — ada di [`nestjs-plan.md`](nestjs-plan.md). Dokumen persyaratan fungsional rinci untuk 10 area lingkup ada di [`backend-requirements.md`](backend-requirements.md).

@@ -4,18 +4,29 @@ Dokumen ini adalah panduan teknis operasional dan arsitektur backend untuk proye
 
 > Rencana implementasi API NestJS (modul, endpoint, migrasi database baru, checklist pengerjaan) ada di [`nestjs-plan.md`](nestjs-plan.md).
 
+> Persyaratan fungsional rinci untuk 10 area lingkup ada di [`backend-requirements.md`](backend-requirements.md).
+
 ---
 
 ## 1. Tech Stack & Arsitektur
 - **Database & BaaS**: Supabase (PostgreSQL 15+)
 - **Backend API**: NestJS 12 (TypeScript) di `src/` — REST API prefix `/api`, validasi DTO (`class-validator`), `SupabaseService` menyediakan client anon (JWT user, RLS) dan service-role (operasi server).
 - **Bahasa & Pemrograman**: TypeScript, PL/pgSQL (Triggers, Functions, RPCs), SQL Migrations
-- **Keamanan**: 
+- **Keamanan**:
   - Row Level Security (RLS) diaktifkan pada seluruh tabel.
   - Role-Based Access Control (RBAC) dengan 2 peran: `user` dan `admin`.
   - `user_type` di `profiles` membedakan `mahasiswa`, `dosen`, `staf`, dan `satpam`. Satpam adalah tipe user dengan akses fitur operasional, bukan role terpisah.
-  - Trigger pengaman kolom sensitif (`guard_profile_sensitive_columns`) mencegah perubahan role/user_type/staff_id oleh non-admin.
-- **Storage**: Supabase Storage Buckets (`violation-evidence`, `lost-keys`, `avatars`).
+  - **Trigger pengaman kolom sensitif** (`guard_profile_sensitive_columns`) mencegah perubahan role/user_type/staff_id oleh non-admin.
+  - **Storage**: Supabase Storage Buckets (`violation-evidence`, `lost-keys`, `avatars`).
+
+### 1.1 Cakupan platform (keputusan 2026-12-21)
+
+- Web Admin: hanya admin.
+- Web Satpam: hanya satpam/staff.
+- Mobile: hanya mahasiswa. Tidak ada halaman admin atau satpam di mobile untuk saat ini.
+- Admin menyetujui poin dan tindak lanjut di web; Satpam memverifikasi laporan dan serah terima di web. Mobile hanya membaca data mahasiswa.
+- Alur approve/reject dan update poin wajib berjalan di backend; mobile tidak boleh memutuskan poin di client.
+- Jika nanti admin/satpam butuh mobile, buat aplikasi/role terpisah, bukan menambahkan halaman admin ke aplikasi mahasiswa.
 
 ---
 

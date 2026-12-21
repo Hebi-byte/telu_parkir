@@ -4,7 +4,7 @@ Dokumen perencanaan implementasi **Backend API NestJS + Database Supabase** untu
 
 - Status dokumen: living document
 - Branch kerja: `Back-end`
-- Terakhir diperbarui: 2026-12-17
+- Terakhir diperbarui: 2026-12-21
 - Basis: NestJS 12 + TypeScript, Supabase (PostgreSQL 15+, Auth, Storage, RLS, RPC PL/pgSQL)
 
 ---
@@ -51,12 +51,22 @@ Prinsip utama:
 - Migrasi perbaikan keamanan dan migrasi fitur baru (sanggah, ledger poin, notifikasi).
 - Test suite NestJS dan test RLS SQL.
 
+### 2.4 Cakupan platform (keputusan 2026-12-21)
+
+- Web Admin: hanya admin. Berisi dashboard, verifikasi laporan, manajemen pelanggaran/follow-up, kehilangan kunci, profil/pengaturan.
+- Web Satpam: hanya satpam/staff. Berisi dashboard, antrean verifikasi, serah terima kunci, profil, dan riwayat.
+- Mobile: hanya mahasiswa. Tidak ada halaman admin atau satpam di mobile untuk saat ini.
+- Login mobile hanya mahasiswa. Jangan menampilkan Admin/Satpam sebagai pilihan login yang berfungsi.
+- Admin menyetujui poin/tindak lanjut di web; Satpam memverifikasi laporan/serah terima di web. Mobile hanya membaca hasil mahasiswa.
+- Alur approve/reject laporan dan update poin wajib berjalan di backend. Mobile tidak boleh memutuskan poin atau menyimpan status “sudah disetujui” tanpa panggilan server.
+- Jika nanti admin/satpam butuh mobile, buat aplikasi/role terpisah; jangan tambahkan halaman admin ke aplikasi mahasiswa.
+
 ---
 
 ## 3. Arsitektur Target
 
 ```text
-Web Admin / Web Satpam / Mobile
+Web Admin / Web Satpam / Mobile (Mahasiswa)
             │  HTTPS + Authorization: Bearer <supabase_access_token>
             ▼
 ┌───────────────────────────────────────────────┐
@@ -201,7 +211,7 @@ Pesan `RAISE EXCEPTION` dari PL/pgSQL masuk sebagai error PostgREST (`code = P00
 | `Staff` | `role = 'admin'` ATAU `user_type = 'satpam'` (sama dengan `public.is_staff()`) | operasi operasional: verifikasi/tolak laporan, return kunci, baca semua laporan/kendaraan/profil |
 | `Admin` | `role = 'admin'` | semua akses Staff + kelola zona, follow-up, akun petugas, audit log, pengaturan |
 
-Catatan: `user_type` (`mahasiswa`, `dosen`, `staf`, `satpam`) adalah diskriminator, bukan role. Jangan pernah memakai `role IN ('satpam','admin')` di kode baru — itu sisa model lama.
+Catatan: `user_type` (`mahasiswa`, `dosen`, `staf`, `satpam`) adalah diskriminator, bukan role. Jangan pernah memakai `role IN ('satpam','admin')` di kode baru — itu sisa model lama. Untuk cakupan sekarang, Admin/Satpam diakses melalui web; mobile hanya untuk `user` mahasiswa.
 
 ### 6.2 Guard & decorator
 
@@ -485,7 +495,9 @@ Pilih opsi 1 bila admin perlu mengelola kategori; minimal backend harus memvalid
 | Riwayat laporan | Violation Reports | `GET /api/violation-reports` (filter status/semester/tanggal) |
 | Profil satpam | Profiles | `GET/PATCH /api/profiles/me`, `POST /api/auth/change-password` |
 
-### 9.3 Mobile
+### 9.3 Mobile (Mahasiswa saja)
+
+Keputusan: mobile hanya untuk mahasiswa. Tidak ada halaman admin, satpam, atau approve poin di mobile. Semua data dan keputusan poin datang dari backend; mobile hanya menampilkan dan melaporkan.
 
 | Halaman / Fitur | Modul Backend | Endpoint utama |
 |---|---|---|
@@ -531,6 +543,7 @@ Pilih opsi 1 bila admin perlu mengelola kategori; minimal backend harus memvalid
 
 - [ ] Migrasi 0006: `reporter_note`, `officer_note`, insert integrity, update RPC `verify_violation_report` (dengan catatan petugas).
 - [ ] Endpoint create/list/detail/me/verify/reject.
+- [ ] Alur ujung-ke-ujung admin web: antrean → detail → approve/reject → update poin mahasiswa → cek dashboard/leaderboard.
 - [ ] DTO + aturan `potential_points` (master kategori atau konstanta).
 - [ ] Storage signed URL atau direct-upload + validasi path.
 - [ ] Test: user tidak bisa memalsukan offender/poin; verify dua kali 409; reject tanpa alasan 422; poin melebihi potential ditolak; user lain tidak bisa lihat laporan (404).
