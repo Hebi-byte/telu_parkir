@@ -15,6 +15,22 @@ export class SupabaseService {
     return this.getClient('SUPABASE_ANON_KEY');
   }
 
+  /** Create an isolated anon client carrying one request's JWT; RLS remains active. */
+  forUser(accessToken: string): SupabaseClient {
+    const url = this.config.get<string>('SUPABASE_URL');
+    const anonKey = this.config.get<string>('SUPABASE_ANON_KEY');
+    if (!url || !anonKey) {
+      throw new Error(
+        'Supabase belum dikonfigurasi: SUPABASE_URL dan SUPABASE_ANON_KEY wajib diisi di .env',
+      );
+    }
+
+    return createClient(url, anonKey, {
+      global: { headers: { Authorization: `Bearer ${accessToken}` } },
+      auth: { persistSession: false, autoRefreshToken: false },
+    });
+  }
+
   /** Service-role client. Server-only operations; never expose to clients. */
   get admin(): SupabaseClient {
     return this.getClient('SUPABASE_SERVICE_ROLE_KEY');
