@@ -3,8 +3,3 @@ export class CreateKeyClaimDto {
   proof_note?: string;
   proof_photo?: string;
 }
-
-export class ReviewKeyClaimDto {
-  status: 'approved' | 'rejected';
-  review_note?: string;
-}

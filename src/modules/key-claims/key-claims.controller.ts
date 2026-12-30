@@ -3,7 +3,8 @@ import { KeyClaimsService } from './key-claims.service';
 import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { SupabaseAuthGuard } from '../../common/guards/supabase-auth.guard';
 import { AuthenticatedUser } from '../../common/interfaces/authenticated-user.interface';
-import { CreateKeyClaimDto, ReviewKeyClaimDto } from './create-key-claim.dto';
+import { CreateKeyClaimDto } from './create-key-claim.dto';
+import { ReviewKeyClaimDto } from './review-key-claim.dto';
 import { KeyClaim } from './key-claim.interface';
 
 @Controller('key-claims')
