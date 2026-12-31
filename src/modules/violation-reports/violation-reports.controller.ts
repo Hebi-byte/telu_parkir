@@ -22,8 +22,8 @@ export class ViolationReportsController {
   @Get('me')
   @UseGuards(SupabaseAuthGuard)
   async findMyReports(@CurrentUser() user: AuthenticatedUser): Promise<ViolationReport[]> {
-    return this.violationReportsService.findByUser(user.id);
-  }
+  return this.violationReportsService.findByUser(user);
+}
 
   @Get(':id')
   @UseGuards(SupabaseAuthGuard)

@@ -1,18 +1,27 @@
+
 export interface ViolationReport {
   id: string;
-  offender_id?: string;
-  vehicle_id?: string;
-  reported_by: string;
+  report_code: string;
+  reporter_id: string;
+  reported_plate: string;
+  vehicle_id: string | null;
+  offender_id: string | null;
   violation_type: string;
-  potential_points: number;
+  category: string;
+  location: string;
+  zone: string;
   evidence_photos: string[];
   status: 'pending' | 'valid' | 'rejected';
-  reporter_note?: string;
-  officer_note?: string;
+  potential_points: number;
   points_applied: number;
   priority: boolean;
   semester: string;
-  zone_id?: string;
+  handled_by: string | null;
+  handled_at: Date | null;
+  rejection_reason: string | null;
+  rejection_explanation: string | null;
+  reporter_note?: string | null;
+  officer_note?: string | null;
   created_at: Date;
   updated_at: Date;
 }

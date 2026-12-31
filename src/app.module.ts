@@ -13,6 +13,7 @@ import { AdminUsersModule } from './modules/admin-users/admin-users.module';
 import { ZonesModule } from './modules/zones/zones.module';
 import { VehiclesModule } from './modules/vehicles/vehicles.module';
 import { StorageModule } from './modules/storage/storage.module';
+import { ViolationReportsModule } from './modules/violation-reports/violation-reports.module';
 
 @Module({
   imports: [
