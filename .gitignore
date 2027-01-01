@@ -5,3 +5,5 @@ dist/
 build/
 *.tsbuildinfo
 .DS_Store
+.env
+tel-u-parkir/WEB-FE/.env
