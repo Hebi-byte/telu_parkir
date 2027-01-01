@@ -105,7 +105,9 @@ export class ViolationReportsService {
     .from('violation_reports')
     .insert({
       reporter_id: currentUser.id,
-      reported_plate: dto.plate_number,
+      reported_plate: dto.plate_number
+      .toUpperCase()
+      .replace(/\s+/g, ''),
       violation_type: dto.violation_type,
       category: dto.violation_type,
       location: dto.location,
