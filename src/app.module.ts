@@ -14,6 +14,7 @@ import { ZonesModule } from './modules/zones/zones.module';
 import { VehiclesModule } from './modules/vehicles/vehicles.module';
 import { StorageModule } from './modules/storage/storage.module';
 import { ViolationReportsModule } from './modules/violation-reports/violation-reports.module';
+import { DashboardModule } from './modules/dashboard/dashboard.module';
 
 @Module({
   imports: [
@@ -25,6 +26,8 @@ import { ViolationReportsModule } from './modules/violation-reports/violation-re
     ZonesModule,
     VehiclesModule,
     StorageModule,
+    ViolationReportsModule,
+    DashboardModule,
   ],
   providers: [
     {
